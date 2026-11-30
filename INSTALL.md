@@ -25,6 +25,7 @@ Python 3.9 or newer is sufficient; the generator uses only the standard library.
 ```sh
 python scripts/update_profile.py
 python -m unittest discover -s tests -v
+node --test tests/test_clock.js
 ```
 
-The generator accepts `--bootstrap` to rebuild designed SVGs without making API requests, while leaving the README project catalogue in its current bootstrap state.
+The browser clock test uses Node.js 18 or newer and checks second-boundary alignment, IST midnight rollover, and recovery after a hidden tab. The generator accepts `--bootstrap` to rebuild designed SVGs without making API requests, while leaving the README project catalogue in its current bootstrap state.
