@@ -56,8 +56,9 @@ class ProfileTests(unittest.TestCase):
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
         for svg_path in (ROOT / 'profile-assets').glob('*.svg'):
             ET.parse(svg_path)
-            if not svg_path.stem.endswith('-light'):
+            if not svg_path.stem.endswith('-light') and not svg_path.stem.startswith('header-'):
                 self.assertIn(svg_path.name, readme)
+        self.assertIn('hero-blank-dark.svg', readme)
 
     def test_clock_uses_kolkata_timezone_and_resynchronizes_to_second_boundaries(self):
         html = (ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
