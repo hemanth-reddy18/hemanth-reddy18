@@ -58,13 +58,25 @@ class ProfileTests(unittest.TestCase):
             ET.parse(svg_path)
             self.assertIn(svg_path.name, readme)
 
-    def test_clock_uses_kolkata_timezone_and_one_second_interval(self):
+    def test_clock_uses_kolkata_timezone_and_resynchronizes_to_second_boundaries(self):
         html = (ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
         js = (ROOT / 'docs' / 'app.js').read_text(encoding='utf-8')
+        css = (ROOT / 'docs' / 'styles.css').read_text(encoding='utf-8')
         self.assertIn('styles.css', html)
         self.assertIn('app.js', html)
+        self.assertIn('menubar-clock', html)
         self.assertIn('Asia/Kolkata', js)
-        self.assertIn('setInterval(tick, 1000)', js)
+        self.assertIn('Date.now() % 1000', js)
+        self.assertIn('window.setTimeout(render, delay)', js)
+        self.assertNotIn('setInterval', js)
+        for event in ('visibilitychange', 'pageshow', 'focus', 'online'):
+            self.assertIn(event, js)
+        self.assertIn('digit-arrive', css)
+
+    def test_readme_labels_its_clock_as_a_snapshot_and_links_live_page(self):
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8').lower()
+        self.assertIn('clock snapshot', readme)
+        self.assertIn('hemanth-reddy18.github.io/hemanth-reddy18/', readme)
 
 
 if __name__ == '__main__':

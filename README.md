@@ -46,4 +46,4 @@
 
 [View contribution activity on GitHub](https://github.com/hemanth-reddy18)
 
-<sub>Project catalogue and clock snapshot are refreshed by GitHub Actions. The live clock opens separately.</sub>
+<sub>Project data and the header clock are scheduled snapshots; GitHub image caching may delay updates. Open the [live IST clock](https://hemanth-reddy18.github.io/hemanth-reddy18/) for current time.</sub>

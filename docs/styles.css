@@ -13,10 +13,19 @@
 }
 * { box-sizing: border-box; }
 body {
-  min-height: 100svh; margin: 0; padding: 24px; display: grid; place-items: center;
+  min-height: 100svh; margin: 0; padding: 72px 24px 24px; display: grid; place-items: center;
   color: var(--ink); background: radial-gradient(ellipse at 50% 12%, var(--glow), transparent 57%), var(--bg);
   font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
+.menubar {
+  position: fixed; inset: 0 0 auto; z-index: 2; height: 46px;
+  border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+.menubar-inner { width: min(100%, 1100px); height: 100%; margin: 0 auto; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.menu-brand { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: var(--ink); text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: .01em; }
+.menu-brand svg { width: 17px; height: 17px; flex: 0 0 auto; }
+.menubar-clock { color: var(--muted); font-size: 11px; letter-spacing: .015em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .glass-card {
   width: min(100%, 560px); padding: clamp(24px, 7vw, 46px); border: 1px solid var(--line); border-radius: 30px;
   background: var(--surface); box-shadow: 0 26px 90px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.08);
@@ -25,7 +34,11 @@ body {
 .back-link { color: var(--muted); text-decoration: none; font-size: 13px; }
 .back-link:hover, .dock a:hover { color: var(--accent); }
 .eyebrow { margin: 54px 0 0; color: var(--muted); text-transform: uppercase; letter-spacing: .2em; font-size: 11px; }
-.clock { margin: 6px 0 0; font-size: clamp(58px, 15vw, 92px); line-height: 1.15; letter-spacing: -.065em; font-weight: 300; font-variant-numeric: tabular-nums; }
+.clock { display: block; margin: 6px 0 0; font-size: clamp(58px, 15vw, 92px); line-height: 1.15; letter-spacing: -.065em; font-weight: 300; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.clock-digit { display: inline-block; min-width: .59em; text-align: center; }
+.clock-mark { display: inline-block; min-width: .33em; text-align: center; }
+.digit-change { animation: digit-arrive 160ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes digit-arrive { from { opacity: .76; transform: translateY(2px); } to { opacity: 1; transform: translateY(0); } }
 .date { margin: 8px 0 0; color: var(--muted); }
 .rule { height: 1px; margin: 34px 0 20px; background: var(--line); }
 .dock { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -36,4 +49,5 @@ body {
 .dot { width: 7px; height: 7px; border-radius: 50%; background: #43bd91; box-shadow: 0 0 12px #43bd9166; }
 .noscript { color: var(--muted); font-size: 13px; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+@media (max-width: 420px) { body { padding: 66px 14px 18px; } .menubar-inner { padding: 0 13px; gap: 8px; } .menu-brand { gap: 6px; font-size: 11px; } .menubar-clock { font-size: 10px; letter-spacing: 0; } .clock { font-size: clamp(54px, 15.5vw, 66px); letter-spacing: -.06em; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
