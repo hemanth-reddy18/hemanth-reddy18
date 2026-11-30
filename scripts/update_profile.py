@@ -131,7 +131,10 @@ def refresh(bootstrap=False):
         output=output.replace(original.split(stack_start)[1].split(stack_end)[0], '\n\n'+stack_table(repos)+'\n\n', 1)
     ASSETS.mkdir(exist_ok=True)
     for theme in PALETTE:
-        for key,content in {'header':header(theme),'expertise':expertise(theme),'stats':stats(theme,repos,user),**{'dock-'+k:dock(theme,k) for k in ICONS}}.items():
+        generated = {'expertise':expertise(theme),'stats':stats(theme,repos,user),**{'dock-'+k:dock(theme,k) for k in ICONS}}
+        if not (ASSETS/f'hero-blank-{theme}.svg').exists():
+            generated[f'header-{theme}'] = header(theme)
+        for key,content in generated.items():
             (ASSETS/f'{key}-{theme}.svg').write_text(content,encoding='utf-8')
     readme.write_text(output,encoding='utf-8')
     print('Profile assets generated.' if bootstrap else f'Updated {len(repos)} projects.')

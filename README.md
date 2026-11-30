@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/header-dark.svg" alt="Hemanth Reddy · On-device AI, Product Design, AI Engineer · Bengaluru, India." width="900">
+<img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/hero-blank-dark.svg" alt="Hemanth Reddy · On-device AI, Product Design, AI Engineer · Bengaluru, India." width="900">
 
 <br>
 
