@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif"><defs><radialGradient id="a"><stop stop-color="#c4dcf7" stop-opacity=".8"/><stop offset="1" stop-color="#f3f6fa" stop-opacity="0"/></radialGradient><linearGradient id="b" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f3f6fa"/></linearGradient></defs>
+<style>.ambient{animation:breathe 18s ease-in-out infinite;} @keyframes breathe{0%,100%{opacity:.38}50%{opacity:.75}} @media(prefers-reduced-motion:reduce){.ambient{animation:none}}</style>
+<rect x="1" y="1" width="898" height="218" rx="25" fill="#f3f6fa" stroke="#d7e0e9"/>
+<ellipse class="ambient" cx="320" cy="100" rx="315" ry="102" fill="url(#a)" opacity=".55"/>
+<g fill="none" stroke="#d7e0e9" opacity=".55"><ellipse cx="270" cy="111" rx="203" ry="77" transform="rotate(-12 270 111)"/><ellipse cx="270" cy="111" rx="203" ry="77" transform="rotate(12 270 111)"/></g>
+<circle cx="85" cy="146" r="3" fill="#315f9b"/>
+<text x="42" y="42" font-size="11" font-weight="600" letter-spacing="2.5" fill="#596777">PERSONAL WORKSPACE</text>
+<text x="42" y="104" font-size="29" font-weight="600" letter-spacing="-.6" fill="#172230">Hemanth Reddy</text>
+<text x="43" y="131" font-size="13" fill="#596777">On-device AI · Product Design · AI Engineer</text>
+<circle cx="48" cy="184" r="4" fill="#38b88a"/><text x="60" y="188" font-size="11" letter-spacing=".7" fill="#596777">BENGALURU, INDIA</text>
+<rect x="599" y="25" width="275" height="170" rx="22" fill="url(#b)" stroke="#d7e0e9"/>
+<text x="621" y="53" font-size="10" letter-spacing="2" font-weight="600" fill="#596777">BENGALURU  /  IST</text>
+<text x="619" y="115" font-size="53" font-weight="300" letter-spacing="-2" fill="#172230">22:59</text>
+<text x="622" y="140" font-size="13" fill="#596777">Mon, 30 Nov 2026</text>
+<text x="622" y="172" font-size="10" fill="#596777">SYNC SNAPSHOT · UTC+05:30</text>
+</svg>
