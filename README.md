@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://hemanth-reddy18.github.io/hemanth-reddy18/"><img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/header-dark.svg" alt="Hemanth Reddy · On-device AI, Product Design, AI Engineer · Bengaluru, India. HH:mm:ss is a refreshed snapshot; open the card for the live IST clock." width="900"></a>
+<img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/header-dark.svg" alt="Hemanth Reddy · On-device AI, Product Design, AI Engineer · Bengaluru, India." width="900">
 
 <br>
 
@@ -44,4 +44,4 @@
 
 <img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/stats-dark.svg" alt="Public repositories, active projects, and project stars" width="900">
 
-<sub>The hero clock is a scheduled snapshot and may be delayed by GitHub image caching. Open the card or clock icon for the live Bengaluru clock. Project data refreshes automatically.</sub>
+<sub>Project data refreshes automatically. Open the clock icon for live Bengaluru time.</sub>

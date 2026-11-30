@@ -10,7 +10,7 @@ This is the `hemanth-reddy18/hemanth-reddy18` profile repository. The generated 
 - Eligible repositories are public, owned, non-archived, enabled, non-fork repositories. The profile repository itself is excluded. Current real descriptions, primary languages, stars, pushed dates, and homepage links are shown where available.
 - If the API request fails, the script exits before changing the README or assets. Generated files are committed only when their content changed. Bot commits do not trigger another sync run.
 
-The scheduled clock snapshot is updated every 30 minutes and uses India Standard Time (UTC+05:30). GitHub README content cannot run JavaScript; the live clock at [hemanth-reddy18.github.io/hemanth-reddy18](https://hemanth-reddy18.github.io/hemanth-reddy18/) updates every second in the visitor's browser.
+The README header contains no time display. GitHub README content cannot run JavaScript; the clock icon opens the live clock at [hemanth-reddy18.github.io/hemanth-reddy18](https://hemanth-reddy18.github.io/hemanth-reddy18/), which uses Asia/Kolkata and updates in the visitor's browser.
 
 ## GitHub setup
 

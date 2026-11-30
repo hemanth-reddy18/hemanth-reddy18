@@ -76,22 +76,26 @@ class ProfileTests(unittest.TestCase):
         self.assertIn('--bg: #05070b', css)
         self.assertNotIn('prefers-color-scheme: light', css)
 
-    def test_readme_labels_its_clock_as_a_snapshot_and_links_live_page(self):
+    def test_readme_has_no_clock_readout_and_keeps_live_clock_icon(self):
         readme = (ROOT / 'README.md').read_text(encoding='utf-8').lower()
-        self.assertIn('clock is a scheduled snapshot', readme)
+        self.assertNotIn('snapshot', readme)
+        self.assertNotIn('hh:mm:ss', readme)
         self.assertIn('hemanth-reddy18.github.io/hemanth-reddy18/', readme)
         self.assertNotIn('projects](#projects) · [live clock', readme)
+        self.assertIn('alt="live ist clock"', readme)
 
-    def test_premium_header_has_seconds_snapshot_and_expertise_cards(self):
-        ist = profile.timezone(profile.timedelta(hours=5, minutes=30), name='IST')
-        instant = profile.datetime(2026, 11, 30, 23, 59, 59, tzinfo=ist)
-        header = profile.header('dark', instant)
+    def test_premium_header_keeps_right_side_blank_without_time_panel(self):
+        header = profile.header('dark')
         expertise = profile.expertise('dark')
-        ET.fromstring(header)
+        root = ET.fromstring(header)
         ET.fromstring(expertise)
-        self.assertIn('23:59:59', header)
-        self.assertIn('SNAPSHOT', header)
-        self.assertIn('OPEN LIVE CLOCK', header)
+        self.assertIn('Hemanth Reddy', header)
+        self.assertIn('On-device AI', header)
+        self.assertIn('BENGALURU, INDIA', header)
+        self.assertNotIn('SNAPSHOT', header)
+        self.assertNotIn('BENGALURU  /  IST', header)
+        self.assertNotIn('OPEN LIVE CLOCK', header)
+        self.assertTrue(all(int(node.get('x', '0')) < 585 for node in root.findall('{http://www.w3.org/2000/svg}text')))
         for title in ('On-device AI', 'Product Design', 'AI Engineer'):
             self.assertIn(title, expertise)
         self.assertIn('#05070B', header)

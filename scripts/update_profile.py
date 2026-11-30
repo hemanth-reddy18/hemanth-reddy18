@@ -67,11 +67,8 @@ PALETTE = {
 def svg(w,h,body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">{body}</svg>\n'
 
-def header(theme, now):
-    p=PALETTE[theme]; e=html.escape
-    time = now.strftime('%H:%M:%S') if now else '--:--:--'
-    date = now.strftime('%A, %d %B %Y') if now else 'Awaiting first sync'
-    synced = now.strftime('%H:%M') if now else '--:--'
+def header(theme):
+    p=PALETTE[theme]
     return svg(900,224,f'''<defs>
 <radialGradient id="ambient"><stop stop-color="{p['glow']}" stop-opacity=".82"/><stop offset="1" stop-color="{p['bg']}" stop-opacity="0"/></radialGradient>
 <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{p['gold']}" stop-opacity=".8"/><stop offset=".48" stop-color="{p['accent']}" stop-opacity=".38"/><stop offset="1" stop-color="{p['gold']}" stop-opacity=".2"/></linearGradient>
@@ -79,7 +76,7 @@ def header(theme, now):
 </defs>
 <style>.ambient{{animation:glow 22s ease-in-out infinite}}@keyframes glow{{0%,100%{{opacity:.45}}50%{{opacity:.72}}}}@media(prefers-reduced-motion:reduce){{.ambient{{animation:none}}}}</style>
 <rect x="1" y="1" width="898" height="222" rx="27" fill="{p['bg']}" stroke="#FFFFFF" stroke-opacity=".13"/>
-<ellipse class="ambient" cx="360" cy="80" rx="330" ry="150" fill="url(#ambient)"/>
+<ellipse class="ambient" cx="305" cy="80" rx="340" ry="150" fill="url(#ambient)"/>
 <rect x="14" y="14" width="558" height="196" rx="21" fill="url(#glass)" stroke="#FFFFFF" stroke-opacity=".1"/>
 <path d="M33 43v137" stroke="url(#foil)" stroke-width="1.2" stroke-linecap="round"/>
 <path d="M49 48h70" stroke="{p['gold']}" stroke-opacity=".8" stroke-width="1"/>
@@ -87,16 +84,6 @@ def header(theme, now):
 <text x="49" y="103" font-size="35" font-weight="560" letter-spacing="-.8" fill="{p['ink']}">Hemanth Reddy</text>
 <text x="50" y="132" font-size="13" letter-spacing=".1" fill="{p['muted']}">On-device AI  ·  Product Design  ·  AI Engineer</text>
 <circle cx="54" cy="171" r="3" fill="{p['gold']}"/><text x="66" y="175" font-size="11" letter-spacing="1.2" fill="{p['muted']}">BENGALURU, INDIA</text>
-<path d="M516 78v92M525 87h27M525 103h21M525 119h27M525 135h18" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="1"/>
-<text x="525" y="185" font-size="8" letter-spacing="1.2" fill="{p['gold']}">HR  /  01</text>
-<rect x="585" y="14" width="301" height="196" rx="21" fill="url(#glass)" stroke="#FFFFFF" stroke-opacity=".15"/>
-<path d="M605 15h118" stroke="url(#foil)" stroke-width="1.4" stroke-linecap="round"/>
-<text x="609" y="43" font-size="9" letter-spacing="1.9" font-weight="600" fill="{p['muted']}">BENGALURU  /  IST</text>
-<text x="607" y="101" font-size="45" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="400" letter-spacing="-2.2" fill="{p['ink']}">{e(time)}</text>
-<text x="610" y="126" font-size="11" fill="{p['muted']}">{e(date)}</text>
-<path d="M609 143h252" stroke="#FFFFFF" stroke-opacity=".12"/>
-<text x="610" y="162" font-size="8" letter-spacing="1.2" fill="{p['muted']}">SNAPSHOT  ·  REFRESHED {e(synced)} IST</text>
-<text x="610" y="188" font-size="9" font-weight="600" letter-spacing="1.25" fill="{p['accent']}">OPEN LIVE CLOCK  ↗</text>
 ''')
 
 ICONS = {
@@ -144,7 +131,7 @@ def refresh(bootstrap=False):
         output=output.replace(original.split(stack_start)[1].split(stack_end)[0], '\n\n'+stack_table(repos)+'\n\n', 1)
     ASSETS.mkdir(exist_ok=True)
     for theme in PALETTE:
-        for key,content in {'header':header(theme,now),'expertise':expertise(theme),'stats':stats(theme,repos,user),**{'dock-'+k:dock(theme,k) for k in ICONS}}.items():
+        for key,content in {'header':header(theme),'expertise':expertise(theme),'stats':stats(theme,repos,user),**{'dock-'+k:dock(theme,k) for k in ICONS}}.items():
             (ASSETS/f'{key}-{theme}.svg').write_text(content,encoding='utf-8')
     readme.write_text(output,encoding='utf-8')
     print('Profile assets generated.' if bootstrap else f'Updated {len(repos)} projects.')
