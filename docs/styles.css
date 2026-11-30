@@ -25,7 +25,7 @@ body {
 .menubar-inner { width: min(100%, 1100px); height: 100%; margin: 0 auto; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .menu-brand { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: var(--ink); text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: .01em; }
 .menu-brand svg { width: 17px; height: 17px; flex: 0 0 auto; }
-.menubar-clock { color: var(--muted); font-size: 11px; letter-spacing: .015em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.menubar-clock { color: var(--muted); font-size: 11px; letter-spacing: .015em; font-variant-numeric: tabular-nums; white-space: pre; }
 .glass-card {
   width: min(100%, 560px); padding: clamp(24px, 7vw, 46px); border: 1px solid var(--line); border-radius: 30px;
   background: var(--surface); box-shadow: 0 26px 90px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.08);
