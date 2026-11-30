@@ -1,20 +1,20 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/header-light.svg"><img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/header-dark.svg" alt="Hemanth Reddy — AI engineer and product developer. Bengaluru clock snapshot." width="900"></picture>
+<a href="https://hemanth-reddy18.github.io/hemanth-reddy18/"><img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/header-dark.svg" alt="Hemanth Reddy · On-device AI, Product Design, AI Engineer · Bengaluru, India. HH:mm:ss is a refreshed snapshot; open the card for the live IST clock." width="900"></a>
 
-<a href="#projects"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-projects-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-projects-light.svg"><img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-projects-dark.svg" alt="Projects" width="58"></picture></a>
-<a href="https://hemanth-reddy18.github.io/hemanth-reddy18/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-clock-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-clock-light.svg"><img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-clock-dark.svg" alt="Live Bengaluru clock" width="58"></picture></a>
-<a href="#activity"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-activity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-activity-light.svg"><img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-activity-dark.svg" alt="GitHub activity" width="58"></picture></a>
-<a href="#stack"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-code-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-code-light.svg"><img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-code-dark.svg" alt="Technology stack" width="58"></picture></a>
-<a href="https://github.com/hemanth-reddy18"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-profile-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-profile-light.svg"><img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-profile-dark.svg" alt="GitHub profile" width="58"></picture></a>
+<br>
 
-[Projects](#projects) · [Live clock](https://hemanth-reddy18.github.io/hemanth-reddy18/) · [Activity](#activity) · [Stack](#stack)
+<a href="#projects" title="Projects"><img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-projects-dark.svg" alt="Projects" width="54"></a>
+<a href="https://hemanth-reddy18.github.io/hemanth-reddy18/" title="Live IST clock"><img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-clock-dark.svg" alt="Live IST clock" width="54"></a>
+<a href="#activity" title="GitHub activity"><img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-activity-dark.svg" alt="GitHub activity" width="54"></a>
+<a href="#stack" title="Technology stack"><img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-code-dark.svg" alt="Technology stack" width="54"></a>
+<a href="https://github.com/hemanth-reddy18" title="GitHub profile"><img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/dock-profile-dark.svg" alt="GitHub profile" width="54"></a>
 
 </div>
 
 ## Expertise
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/expertise-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/expertise-light.svg"><img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/expertise-dark.svg" alt="On-device AI · Product Design · AI Engineer" width="900"></picture>
+<img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/expertise-dark.svg" alt="On-device AI · Product Design · AI Engineer" width="900">
 
 ## Projects
 
@@ -42,8 +42,6 @@
 
 ## Activity
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/stats-light.svg"><img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/stats-dark.svg" alt="Public repositories, active projects, and project stars" width="900"></picture>
+<img src="https://raw.githubusercontent.com/hemanth-reddy18/hemanth-reddy18/main/profile-assets/stats-dark.svg" alt="Public repositories, active projects, and project stars" width="900">
 
-[View contribution activity on GitHub](https://github.com/hemanth-reddy18)
-
-<sub>Project data and the header clock are scheduled snapshots; GitHub image caching may delay updates. Open the [live IST clock](https://hemanth-reddy18.github.io/hemanth-reddy18/) for current time.</sub>
+<sub>The hero clock is a scheduled snapshot and may be delayed by GitHub image caching. Open the card or clock icon for the live Bengaluru clock. Project data refreshes automatically.</sub>

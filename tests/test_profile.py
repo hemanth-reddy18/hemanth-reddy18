@@ -56,7 +56,8 @@ class ProfileTests(unittest.TestCase):
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
         for svg_path in (ROOT / 'profile-assets').glob('*.svg'):
             ET.parse(svg_path)
-            self.assertIn(svg_path.name, readme)
+            if not svg_path.stem.endswith('-light'):
+                self.assertIn(svg_path.name, readme)
 
     def test_clock_uses_kolkata_timezone_and_resynchronizes_to_second_boundaries(self):
         html = (ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
@@ -72,11 +73,28 @@ class ProfileTests(unittest.TestCase):
         for event in ('visibilitychange', 'pageshow', 'focus', 'online'):
             self.assertIn(event, js)
         self.assertIn('digit-arrive', css)
+        self.assertIn('--bg: #05070b', css)
+        self.assertNotIn('prefers-color-scheme: light', css)
 
     def test_readme_labels_its_clock_as_a_snapshot_and_links_live_page(self):
         readme = (ROOT / 'README.md').read_text(encoding='utf-8').lower()
-        self.assertIn('clock snapshot', readme)
+        self.assertIn('clock is a scheduled snapshot', readme)
         self.assertIn('hemanth-reddy18.github.io/hemanth-reddy18/', readme)
+        self.assertNotIn('projects](#projects) · [live clock', readme)
+
+    def test_premium_header_has_seconds_snapshot_and_expertise_cards(self):
+        ist = profile.timezone(profile.timedelta(hours=5, minutes=30), name='IST')
+        instant = profile.datetime(2026, 11, 30, 23, 59, 59, tzinfo=ist)
+        header = profile.header('dark', instant)
+        expertise = profile.expertise('dark')
+        ET.fromstring(header)
+        ET.fromstring(expertise)
+        self.assertIn('23:59:59', header)
+        self.assertIn('SNAPSHOT', header)
+        self.assertIn('OPEN LIVE CLOCK', header)
+        for title in ('On-device AI', 'Product Design', 'AI Engineer'):
+            self.assertIn(title, expertise)
+        self.assertIn('#05070B', header)
 
 
 if __name__ == '__main__':

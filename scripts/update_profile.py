@@ -61,31 +61,42 @@ def stack_table(repos):
     return ' · '.join(f'`{clean(name)}`' for name, _ in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))[:8])
 
 PALETTE = {
-    'dark': dict(bg='#080b10',card='#111820',ink='#f5f5f7',muted='#8e99a8',line='#283543',accent='#82b1ff',glow='#254e82'),
-    'light': dict(bg='#f3f6fa',card='#ffffff',ink='#172230',muted='#596777',line='#d7e0e9',accent='#315f9b',glow='#c4dcf7')}
+    'dark': dict(bg='#05070B',card='#0D1117',ink='#F5F7FA',muted='#A9B3C1',line='#333B46',accent='#7DB7FF',glow='#19314A',gold='#C8A96A'),
+    'light': dict(bg='#f3f6fa',card='#ffffff',ink='#172230',muted='#596777',line='#d7e0e9',accent='#315f9b',glow='#c4dcf7',gold='#9A7840')}
 
 def svg(w,h,body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">{body}</svg>\n'
 
 def header(theme, now):
     p=PALETTE[theme]; e=html.escape
-    time = now.strftime('%H:%M') if now else '--:--'
-    date = now.strftime('%a, %d %b %Y') if now else 'Awaiting first sync'
-    return svg(900,220,f'''<defs><radialGradient id="a"><stop stop-color="{p['glow']}" stop-opacity=".8"/><stop offset="1" stop-color="{p['bg']}" stop-opacity="0"/></radialGradient><linearGradient id="b" x2="1" y2="1"><stop stop-color="{p['card']}"/><stop offset="1" stop-color="{p['bg']}"/></linearGradient></defs>
-<style>.ambient{{animation:breathe 18s ease-in-out infinite;}} @keyframes breathe{{0%,100%{{opacity:.38}}50%{{opacity:.75}}}} @media(prefers-reduced-motion:reduce){{.ambient{{animation:none}}}}</style>
-<rect x="1" y="1" width="898" height="218" rx="25" fill="{p['bg']}" stroke="{p['line']}"/>
-<ellipse class="ambient" cx="320" cy="100" rx="315" ry="102" fill="url(#a)" opacity=".55"/>
-<g fill="none" stroke="{p['line']}" opacity=".55"><ellipse cx="270" cy="111" rx="203" ry="77" transform="rotate(-12 270 111)"/><ellipse cx="270" cy="111" rx="203" ry="77" transform="rotate(12 270 111)"/></g>
-<circle cx="85" cy="146" r="3" fill="{p['accent']}"/>
-<text x="42" y="42" font-size="11" font-weight="600" letter-spacing="2.5" fill="{p['muted']}">PERSONAL WORKSPACE</text>
-<text x="42" y="104" font-size="29" font-weight="600" letter-spacing="-.6" fill="{p['ink']}">Hemanth Reddy</text>
-<text x="43" y="131" font-size="13" fill="{p['muted']}">On-device AI · Product Design · AI Engineer</text>
-<circle cx="48" cy="184" r="4" fill="#38b88a"/><text x="60" y="188" font-size="11" letter-spacing=".7" fill="{p['muted']}">BENGALURU, INDIA</text>
-<rect x="599" y="25" width="275" height="170" rx="22" fill="url(#b)" stroke="{p['line']}"/>
-<text x="621" y="53" font-size="10" letter-spacing="2" font-weight="600" fill="{p['muted']}">BENGALURU  /  IST</text>
-<text x="619" y="115" font-size="53" font-weight="300" letter-spacing="-2" fill="{p['ink']}">{e(time)}</text>
-<text x="622" y="140" font-size="13" fill="{p['muted']}">{e(date)}</text>
-<text x="622" y="172" font-size="10" fill="{p['muted']}">SYNC SNAPSHOT · UTC+05:30</text>
+    time = now.strftime('%H:%M:%S') if now else '--:--:--'
+    date = now.strftime('%A, %d %B %Y') if now else 'Awaiting first sync'
+    synced = now.strftime('%H:%M') if now else '--:--'
+    return svg(900,224,f'''<defs>
+<radialGradient id="ambient"><stop stop-color="{p['glow']}" stop-opacity=".82"/><stop offset="1" stop-color="{p['bg']}" stop-opacity="0"/></radialGradient>
+<linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{p['gold']}" stop-opacity=".8"/><stop offset=".48" stop-color="{p['accent']}" stop-opacity=".38"/><stop offset="1" stop-color="{p['gold']}" stop-opacity=".2"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF" stop-opacity=".075"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity=".025"/><stop offset="1" stop-color="{p['accent']}" stop-opacity=".045"/></linearGradient>
+</defs>
+<style>.ambient{{animation:glow 22s ease-in-out infinite}}@keyframes glow{{0%,100%{{opacity:.45}}50%{{opacity:.72}}}}@media(prefers-reduced-motion:reduce){{.ambient{{animation:none}}}}</style>
+<rect x="1" y="1" width="898" height="222" rx="27" fill="{p['bg']}" stroke="#FFFFFF" stroke-opacity=".13"/>
+<ellipse class="ambient" cx="360" cy="80" rx="330" ry="150" fill="url(#ambient)"/>
+<rect x="14" y="14" width="558" height="196" rx="21" fill="url(#glass)" stroke="#FFFFFF" stroke-opacity=".1"/>
+<path d="M33 43v137" stroke="url(#foil)" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M49 48h70" stroke="{p['gold']}" stroke-opacity=".8" stroke-width="1"/>
+<text x="49" y="39" font-size="9" font-weight="600" letter-spacing="2.1" fill="{p['muted']}">HEMANTH REDDY  /  BENGALURU</text>
+<text x="49" y="103" font-size="35" font-weight="560" letter-spacing="-.8" fill="{p['ink']}">Hemanth Reddy</text>
+<text x="50" y="132" font-size="13" letter-spacing=".1" fill="{p['muted']}">On-device AI  ·  Product Design  ·  AI Engineer</text>
+<circle cx="54" cy="171" r="3" fill="{p['gold']}"/><text x="66" y="175" font-size="11" letter-spacing="1.2" fill="{p['muted']}">BENGALURU, INDIA</text>
+<path d="M516 78v92M525 87h27M525 103h21M525 119h27M525 135h18" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="1"/>
+<text x="525" y="185" font-size="8" letter-spacing="1.2" fill="{p['gold']}">HR  /  01</text>
+<rect x="585" y="14" width="301" height="196" rx="21" fill="url(#glass)" stroke="#FFFFFF" stroke-opacity=".15"/>
+<path d="M605 15h118" stroke="url(#foil)" stroke-width="1.4" stroke-linecap="round"/>
+<text x="609" y="43" font-size="9" letter-spacing="1.9" font-weight="600" fill="{p['muted']}">BENGALURU  /  IST</text>
+<text x="607" y="101" font-size="45" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="400" letter-spacing="-2.2" fill="{p['ink']}">{e(time)}</text>
+<text x="610" y="126" font-size="11" fill="{p['muted']}">{e(date)}</text>
+<path d="M609 143h252" stroke="#FFFFFF" stroke-opacity=".12"/>
+<text x="610" y="162" font-size="8" letter-spacing="1.2" fill="{p['muted']}">SNAPSHOT  ·  REFRESHED {e(synced)} IST</text>
+<text x="610" y="188" font-size="9" font-weight="600" letter-spacing="1.25" fill="{p['accent']}">OPEN LIVE CLOCK  ↗</text>
 ''')
 
 ICONS = {
@@ -102,11 +113,14 @@ def dock(theme,key):
 
 def expertise(theme):
     p=PALETTE[theme]
-    labels=[('01','On-device AI','Local models & inference'),('02','Product Design','Interfaces & experiences'),('03','AI Engineer','Intelligent systems')]
+    labels=[
+        ('01','On-device AI','Local models & inference','<circle cx="20" cy="20" r="5"/><circle cx="8" cy="9" r="2"/><circle cx="32" cy="9" r="2"/><circle cx="8" cy="31" r="2"/><circle cx="32" cy="31" r="2"/><path d="m11 11 6 6m6 0 6-6m-12 12-6 6m12-6 6 6"/>'),
+        ('02','Product Design','Interfaces & experiences','<rect x="5" y="8" width="24" height="22" rx="4"/><path d="M11 13h23v19a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3"/><path d="M11 15h12"/>'),
+        ('03','AI Engineer','Intelligent systems','<circle cx="20" cy="8" r="4"/><circle cx="9" cy="31" r="4"/><circle cx="31" cy="31" r="4"/><path d="M18 12 11 27m11-15 7 15M13 31h14"/>')]
     parts=[]
-    for i,(n,title,desc) in enumerate(labels):
+    for i,(n,title,desc,icon) in enumerate(labels):
         x=1+i*305
-        parts.append(f'<rect x="{x}" y="1" width="288" height="109" rx="18" fill="{p["card"]}" stroke="{p["line"]}"/><text x="{x+18}" y="25" font-size="10" fill="{p["accent"]}" letter-spacing="2">{n}</text><text x="{x+18}" y="57" font-size="20" font-weight="600" fill="{p["ink"]}">{title}</text><text x="{x+18}" y="81" font-size="13" fill="{p["muted"]}">{html.escape(desc)}</text>')
+        parts.append(f'<rect x="{x}" y="1" width="288" height="109" rx="18" fill="{p["card"]}" stroke="#FFFFFF" stroke-opacity=".13"/><path d="M{x+18} 2h78" stroke="{p["gold"]}" stroke-opacity=".7"/><text x="{x+18}" y="25" font-size="9" fill="{p["gold"]}" letter-spacing="1.8">{n}</text><g transform="translate({x+231} 13)" fill="none" stroke="{p["accent"]}" stroke-opacity=".82" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">{icon}</g><text x="{x+18}" y="60" font-size="18" font-weight="600" fill="{p["ink"]}">{title}</text><text x="{x+18}" y="84" font-size="12" fill="{p["muted"]}">{html.escape(desc)}</text>')
     return svg(900,112,''.join(parts))
 
 def stats(theme, repos, user):
