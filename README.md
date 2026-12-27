@@ -81,6 +81,7 @@ A local-first migraine tracker for recording symptoms and lifestyle factors and 
 
 | Project | Description | Language | Stars | Updated (UTC) |
 |:--|:--|:--|--:|:--|
+| **[quantaMX-launcher](https://github.com/hemanth-reddy18/quantaMX-launcher)** | QuantaMX is a light weight launcher that works light very smooth and boosts frame rates on high weightage games. | — | 0 | 2026-12-27 |
 | **[priv](https://github.com/hemanth-reddy18/priv)** | — | — | 0 | 2026-12-01 |
 | **[speakout-downloads](https://github.com/hemanth-reddy18/speakout-downloads)** | Speakout — Fast, 100% On-Device Voice to Text for Mac (Official Downloads &amp; Releases) | HTML | 0 | 2026-11-04 |
 | **[edge-ai](https://github.com/hemanth-reddy18/edge-ai)** | — | Kotlin | 0 | 2026-10-26 |
